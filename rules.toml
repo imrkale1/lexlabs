@@ -1,0 +1,45 @@
+# Every made-up number lives here. Change them here, not in the code.
+
+[severity]
+# A level applies when the delay is at least this many whole days ...
+delay_days = { medium = 3, high = 7, critical = 30 }
+# ... or when stock runs out within this many days AND before the goods arrive.
+days_of_cover = { medium = 30, high = 14, critical = 3 }
+
+[planning]
+max_versions = 4          # after this, stop and ask a human
+switch_margin_usd = 500   # only change option if it saves at least this much
+
+[costs]
+shortage_per_day_usd = 2500
+air_per_kg_usd = 3
+air_days = 3
+stock_move_per_kg_usd = 2
+stock_move_days = 7
+cancel_fee_percent = 20    # of the freight; nothing if the carrier cancelled the sailing
+
+[limits]
+max_tool_calls = 6        # for one agent, one job
+scenario_seconds = 180       # for one whole scenario
+scenario_usd = 1.00
+total_usd = 10.00         # all live runs added together
+
+[ai]
+model = "gpt-6.2-sol"
+effort = "medium"
+max_output_tokens = 4000
+# US dollars per million tokens, from OpenAI's pricing page on 2026-12-16.
+price_in = 2.00
+price_cached_in = 0.10
+price_out = 10.00
+
+# Placeholder roles and people until we know the real ones.
+[roles]
+viewer = []
+planner = ["send_message", "change_stock"]
+manager = ["send_message", "book_freight", "cancel_booking", "change_stock", "restart"]
+
+[people]
+vera = "viewer"
+pete = "planner"
+mona = "manager"

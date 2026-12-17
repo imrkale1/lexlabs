@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LexLabs control tower</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1>LexLabs control tower</h1>
+    <label>Acting as <select id="person" disabled></select></label>
+  </header>
+  <main>
+    <p id="problem" class="banner bad" role="alert" hidden></p>
+    <p id="loading">Loading shipments…</p>
+    <section id="board" aria-label="Board" hidden></section>
+    <section id="detail" aria-label="Shipment" hidden></section>
+  </main>
+  <p id="notice" role="status"></p>
+
+  <dialog id="source" aria-labelledby="source-title">
+    <h2 id="source-title"></h2>
+    <p id="source-value"></p>
+    <dl><dt>Where it comes from</dt><dd id="source-text"></dd>
+      <dt>Plan</dt><dd id="source-plan"></dd></dl>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title">Edit draft</h2>
+      <label>Message <textarea id="edit-text" rows="7" maxlength="5000" required></textarea></label>
+      <label>Why are you changing it? <input id="edit-reason" maxlength="500" autocomplete="off"></label>
+      <p id="edit-problem" class="bad-text" role="alert"></p>
+      <div class="row"><button class="main">Save edit</button>
+        <button type="button" id="edit-cancel">Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

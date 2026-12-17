@@ -1,0 +1,43 @@
+{
+  "GET /api/people": {
+    "sends": [],
+    "reads": ["[].name", "[].role", "[].can[]"]
+  },
+  "GET /api/scenarios": {
+    "sends": [],
+    "reads": ["[].name", "[].title", "[].stage", "[].level", "[].version", "[].working",
+              "[].needs_human"],
+    "values": {"[].stage": ["detect", "impact", "resolve", "closed"]}
+  },
+  "GET /api/scenarios/{name}": {
+    "sends": [],
+    "reads": ["title", "working", "hold", "needs_human", "signals_left",
+              "shipment.id", "shipment.goods", "shipment.transfer_port", "shipment.destination",
+              "shipment.planned_arrival", "shipment.new_arrival", "shipment.stock_kg",
+              "plan.version", "plan.level", "plan.severity_reason", "plan.chosen",
+              "plan.decision_reason", "plan.options[].id", "plan.options[].details",
+              "plan.numbers[].name", "plan.numbers[].value", "plan.numbers[].source",
+              "drafts[].id", "drafts[].kind", "drafts[].to", "drafts[].text", "drafts[].cost_usd",
+              "drafts[].revision", "drafts[].sent",
+              "signals[].id", "signals[].sender", "signals[].text", "signals[].trusted",
+              "signals[].flagged", "signals[].result",
+              "ledger[].time", "ledger[].version", "ledger[].person", "ledger[].event",
+              "ledger[].action_id", "ledger[].old_value", "ledger[].new_value", "ledger[].reason"],
+    "values": {
+      "plan.chosen": ["wait", "rebook", "air_bridge", "stock_move"],
+      "plan.level": ["low", "medium", "high", "critical", "unknown"],
+      "drafts[].kind": ["send_message", "book_freight", "cancel_booking"]
+    }
+  },
+  "POST /api/scenarios/{name}/next-signal": {"sends": [], "reads": ["result"]},
+  "POST /api/scenarios/{name}/stock": {"sends": ["person", "stock_kg"], "reads": ["result"]},
+  "POST /api/scenarios/{name}/restart": {"sends": ["person", "reason"], "reads": ["result"]},
+  "POST /api/actions/{action_id}/approve": {
+    "sends": ["person", "version", "revision"],
+    "reads": ["result"]
+  },
+  "POST /api/actions/{action_id}/edit": {
+    "sends": ["person", "version", "revision", "new_text", "reason"],
+    "reads": ["result"]
+  }
+}

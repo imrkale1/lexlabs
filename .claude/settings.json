@@ -1,0 +1,12 @@
+{
+  "enabledPlugins": {
+    "playwright@claude-plugins-official": true,
+    "agent-regression-evals@claude-code-skills": true,
+    "chaos-engineering@claude-code-skills": true,
+    "statistical-analyst@claude-code-skills": true,
+    "prompt-governance@claude-code-skills": true,
+    "llm-cost-optimizer@claude-code-skills": true,
+    "commit-craft@claude-code-skills": true,
+    "pw@claude-code-skills": true
+  }
+}

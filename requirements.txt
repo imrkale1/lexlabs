@@ -1,0 +1,8 @@
+fastapi==0.168.1
+httpx==0.29.0
+openai==3.72.0
+playwright==1.66.0
+pydantic==2.14.4
+pytest==9.2.0
+python-dotenv==1.2.4
+uvicorn==0.58.0
